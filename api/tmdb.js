@@ -12,7 +12,7 @@ export default async function handler(req, res) {
   } else if (action === "details") {
     if (!/^\d+$/.test(String(id)) || !["movie", "tv"].includes(type)) return res.status(400).json({ error: "Título inválido." });
     path = `/${type}/${id}?append_to_response=images&include_image_language=es,en,null&language=${lang}`;
-  } else if (action === "popular") {
+  } else if (action === "providers") {\n    if (!/^\\d+$/.test(String(id)) || !["movie", "tv"].includes(type)) return res.status(400).json({ error: "Título inválido." });\n    path = `/${type}/${id}/watch/providers`;\n  } else if (action === "popular") {
     const media = ["movie", "tv"].includes(type) ? type : "movie";
     path = `/${media}/popular?page=${p}&language=${lang}`;
   } else if (action === "discover") {

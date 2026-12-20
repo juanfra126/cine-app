@@ -125,6 +125,11 @@ body{font-family:'Manrope',ui-sans-serif,system-ui,-apple-system,"Segoe UI",sans
 .daily-pick{flex:0 0 100%;width:100%;height:clamp(420px,52vw,560px);scroll-snap-align:center;scroll-snap-stop:always;border-radius:26px}
 .daily-copy{left:clamp(20px,4vw,34px);right:clamp(20px,4vw,34px);bottom:clamp(22px,4vw,34px)}
 @media(max-width:600px){.nav-inner{width:min(360px,calc(100% - 38px));gap:10px}.nav-item{min-height:55px;border-radius:17px}.nav-item span:first-child{font-size:29px}.nav-item .eye-nav-icon{width:29px;height:29px}.daily-pick{flex-basis:100%;height:460px;border-radius:22px}.daily-rail{margin-right:0;padding-right:0}.daily-copy{left:19px;right:17px;bottom:20px}}
+
+/* CINÉ · transición suave debajo de la franja superior */
+.topbar{position:sticky;isolation:isolate;border-bottom:0!important;background:rgba(9,7,17,.96)!important}
+.topbar:after{content:"";position:absolute;left:0;right:0;top:calc(100% - 1px);height:25px;pointer-events:none;z-index:-1;background:linear-gradient(to bottom,rgba(9,7,17,.96) 0%,rgba(9,7,17,.58) 38%,rgba(9,7,17,0) 100%)}
+@media(min-width:601px){.topbar:after{height:30px}}
 </style></head>
 <body>
 <header class="topbar"><div class="app" style="display:flex;align-items:center;justify-content:space-between;width:100%"><div class="brand">CINÉ</div><div class="top-actions"><button class="icon-btn" aria-label="Buscar" onclick="go('search')">⌕</button><button class="avatar" id="topAvatar" aria-label="Abrir perfil" onclick="go('profile')"><span id="topAvatarInitial">F</span><img id="topAvatarImage" alt="" hidden></button></div></div></header>

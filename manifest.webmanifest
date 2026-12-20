@@ -1,0 +1,18 @@
+{
+  "name": "FABLE — Películas y series",
+  "short_name": "FABLE",
+  "description": "Explorá películas y series, guardá tus favoritas y escribí reseñas.",
+  "start_url": "/",
+  "scope": "/",
+  "display": "standalone",
+  "background_color": "#ffffff",
+  "theme_color": "#ffffff",
+  "icons": [
+    {
+      "src": "/fable-icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    }
+  ]
+}

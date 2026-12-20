@@ -73,6 +73,23 @@ body{font-family:'Manrope',ui-sans-serif,system-ui,-apple-system,"Segoe UI",sans
 #seenBtn.is-seen{background:rgba(105,177,139,.18)!important;border-color:rgba(130,210,164,.34)!important;color:#b8f0ce}
 .review-card{animation:cineFadeUp .3s ease both}
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;scroll-behavior:auto!important;transition-duration:.01ms!important}}
+
+/* CINÉ · barra inferior compacta estilo cápsula */
+.bottom-nav{padding:7px 12px calc(7px + env(safe-area-inset-bottom))!important}
+.nav-inner{width:min(390px,calc(100% - 34px))!important;padding:4px!important;border-radius:999px!important;gap:2px!important;background:rgba(35,25,49,.88)!important;border:1px solid rgba(196,166,226,.25)!important;backdrop-filter:blur(24px) saturate(150%)!important;-webkit-backdrop-filter:blur(24px) saturate(150%)!important}
+.nav-inner:before{inset:-18px;border-radius:999px}
+.nav-inner:after{border-radius:999px}
+.nav-item{min-height:48px;padding:6px 3px!important;border-radius:999px!important;gap:2px!important;font-size:10px!important}
+.nav-item span:first-child{font-size:18px!important;line-height:1.05}
+.nav-item.active{border-radius:999px!important}
+.watch-action{position:relative;min-width:0}
+.watch-action>#watchBtn{width:100%;height:100%}
+.watch-menu{position:absolute;z-index:8;left:0;right:0;top:calc(100% + 8px);padding:6px;border-radius:16px;background:rgba(30,21,43,.98);border:1px solid rgba(190,157,229,.25);box-shadow:0 12px 28px rgba(0,0,0,.35);display:grid;gap:5px}
+.watch-menu[hidden]{display:none}
+.watch-menu button{padding:11px 9px;border-radius:11px;background:rgba(150,110,195,.16);text-align:left;font-size:13px}
+.watch-menu button:active{background:rgba(170,130,220,.28)}
+#watchBtn.is-seen{color:#b8f0ce!important;border-color:rgba(130,210,164,.34)!important}
+@media(max-width:600px){.nav-inner{width:min(360px,calc(100% - 38px))!important}.nav-item{min-height:45px;font-size:9px!important}}
 </style></head>
 <body>
 <header class="topbar"><div class="app" style="display:flex;align-items:center;justify-content:space-between;width:100%"><div class="brand">CINÉ</div><div class="top-actions"><button class="icon-btn" aria-label="Buscar" onclick="go('search')">⌕</button><button class="avatar" id="topAvatar" aria-label="Abrir perfil" onclick="go('profile')">F</button></div></div></header>
@@ -130,7 +147,7 @@ function renderStars(){let n=state.ratings[current.id]||0;document.getElementByI
 function rate(n){state.ratings[current.id]=n;persist();renderStars();renderProfile();renderCatalog()}
 function loadSeasonReview(){if(!current||current.media_type!=="tv")return;const n=document.getElementById("reviewSeason").value;document.getElementById("reviewText").value=state.seasonReviews?.[current.id+":"+n]||""}
 function saveReview(){if(!current)return;const v=document.getElementById("reviewText").value.trim();if(current.media_type==="tv"){state.seasonReviews=state.seasonReviews||{};const n=document.getElementById("reviewSeason").value;if(!n){alert("Todavía se están cargando las temporadas. Probá de nuevo en un momento.");return}const key=current.id+":"+n;if(v)state.seasonReviews[key]=v;else delete state.seasonReviews[key]}else{if(v)state.reviews[current.id]=v;else delete state.reviews[current.id]}persist();renderProfile();closeModal()}
-function showList(list,el){currentList=list;if(el){document.querySelectorAll("#watching .filters button").forEach(x=>x.classList.remove("active"));el.classList.add("active")}let a=state[list].map(id=>titles.find(t=>String(t.id)===String(id))).filter(Boolean);document.getElementById("myList").innerHTML=a.length?a.map(card).join():'<div class="empty" style="grid-column:1/-1">Todavía no agregaste títulos a esta lista. Explorá el catálogo y guardá tus favoritos.</div>'}
+async function showList(list,el){currentList=list;if(el){document.querySelectorAll("#watching .filters button").forEach(x=>x.classList.remove("active"));el.classList.add("active")}const ids=[...state[list]];const missing=ids.filter(id=>!titles.some(t=>String(t.id)===String(id)));if(missing.length){document.getElementById("myList").innerHTML='<div class="empty" style="grid-column:1/-1">Recuperando tu colección…</div>';await Promise.all(missing.map(async id=>{const p=String(id).split(":");if(p.length!==2||!["movie","tv"].includes(p[0]))return;try{const d=await tmdb("action=details&type="+p[0]+"&id="+encodeURIComponent(p[1]));mergeTitles([{...d,media_type:p[0]}])}catch(e){console.warn("No se pudo recuperar "+id,e)}}))}if(currentList!==list)return;const items=ids.map(id=>titles.find(t=>String(t.id)===String(id))).filter(Boolean);document.getElementById("myList").innerHTML=items.length?items.map(card).join(""):'<div class="empty" style="grid-column:1/-1">Todavía no agregaste títulos a esta lista. Explorá el catálogo y guardá tus favoritos.</div>'}
 function renderProfile(){document.getElementById("profileName").textContent=state.name;document.getElementById("profileAvatar").textContent=(state.name||"F").charAt(0).toUpperCase();document.getElementById("topAvatar").textContent=(state.name||"F").charAt(0).toUpperCase();document.getElementById("seenCount").textContent=state.seen.length;document.getElementById("ratingCount").textContent=Object.keys(state.ratings).length+Object.keys(state.seasonRatings||{}).length;const general=Object.entries(state.reviews||{}).map(([id,txt])=>({id,txt,season:""}));const seasonal=Object.entries(state.seasonReviews||{}).map(([key,txt])=>{const p=key.lastIndexOf(":");return{id:key.slice(0,p),season:key.slice(p+1),txt}});const items=[...general,...seasonal];document.getElementById("reviewCount").textContent=items.filter(x=>x.txt).length;document.getElementById("myReviews").innerHTML=items.length?items.map(({id,txt,season})=>{const t=titles.find(x=>String(x.id)===String(id));return t?'<article class="review-card"><strong style="font-size:16px">'+t.title+'</strong>'+(season?'<div class="season-caption">Temporada '+season+'</div>':"")+'<div class="rating">★ '+(state.ratings[id]||"—")+'</div><p class="muted">'+String(txt).replace(/</g,"&lt;")+'</p></article>':""}).join(""):'<div class="empty">Tus reseñas aparecerán acá.</div>'}
 function editName(){let n=prompt("¿Cómo querés que te llamemos?",state.name);if(n&&n.trim()){state.name=n.trim();persist();renderProfile()}}
 

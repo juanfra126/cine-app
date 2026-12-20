@@ -23,7 +23,9 @@ export default async function handler(req, res) {
     path = `/trending/all/week?language=${lang}&page=${p}`;
   }
   try {
-    const response = await fetch(base + path, { headers: { Authorization: `Bearer ${key}`, accept: "application/json" } });
+    const isV4 = key.length > 40;
+    const url = isV4 ? base + path : base + path + (path.includes("?") ? "&" : "?") + "api_key=" + encodeURIComponent(key);
+    const response = await fetch(url, { headers: { ...(isV4 ? { Authorization: `Bearer ${key}` } : {}), accept: "application/json" } });
     const data = await response.json();
     if (!response.ok) return res.status(response.status).json({ error: data.status_message || "Error consultando TMDB." });
     res.setHeader("Cache-Control", "s-maxage=1800, stale-while-revalidate=86400");

@@ -1,6 +1,6 @@
 {
-  "name": "FABLE — Películas y series",
-  "short_name": "FABLE",
+  "name": "CINÉ — Películas y series",
+  "short_name": "CINÉ",
   "description": "Explorá películas y series, guardá tus favoritas y escribí reseñas.",
   "start_url": "/",
   "scope": "/",

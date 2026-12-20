@@ -1,13 +1,13 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
-<rect width="512" height="512" rx="92" fill="#fff"/>
-<g fill="#0b0b0d">
-  <path d="M112 118c0-42 37-72 87-72h220c9 0 15 7 15 16v17c0 47-38 82-91 82H205c-17 0-29 6-39 17l-39 42-15-12z"/>
-  <path d="M111 139c0-13 6-23 17-32l24-20 17 22-23 21c-5 5-7 9-7 16v233h-28z"/>
-  <path d="M179 191c12-12 26-18 44-18h184c9 0 15 7 15 16v9c0 38-29 65-69 65H238c-16 0-29 7-40 19l-19 20-20-21z"/>
-  <path d="M112 370h29v84h-29z"/>
-</g>
-<g fill="#fff">
-  <rect x="174" y="82" width="22" height="31" rx="7"/><rect x="216" y="78" width="22" height="31" rx="7"/><rect x="258" y="76" width="22" height="31" rx="7"/><rect x="300" y="76" width="22" height="31" rx="7"/><rect x="342" y="76" width="22" height="31" rx="7"/>
-  <rect x="115" y="198" width="17" height="25" rx="6"/><rect x="115" y="244" width="17" height="25" rx="6"/><rect x="115" y="290" width="17" height="25" rx="6"/>
-</g>
+  <rect width="512" height="512" rx="112" fill="#fff"/>
+  <g transform="translate(54 54) scale(.79)" fill="#0b0b0d">
+    <path d="M112 118c0-42 37-72 87-72h220c9 0 15 7 15 16v17c0 47-38 82-91 82H205c-17 0-29 6-39 17l-39 42-15-12z"/>
+    <path d="M111 139c0-13 6-23 17-32l24-20 17 22-23 21c-5 5-7 9-7 16v233h-28z"/>
+    <path d="M179 191c12-12 26-18 44-18h184c9 0 15 7 15 16v9c0 38-29 65-69 65H238c-16 0-29 7-40 19l-19 20-20-21z"/>
+    <path d="M112 370h112c-7 36-37 64-83 74l-29 6z"/>
+  </g>
+  <g transform="translate(54 54) scale(.79)" fill="#fff">
+    <rect x="174" y="82" width="22" height="31" rx="7"/><rect x="216" y="78" width="22" height="31" rx="7"/><rect x="258" y="76" width="22" height="31" rx="7"/><rect x="300" y="76" width="22" height="31" rx="7"/><rect x="342" y="76" width="22" height="31" rx="7"/>
+    <rect x="115" y="198" width="17" height="25" rx="6"/><rect x="115" y="244" width="17" height="25" rx="6"/><rect x="115" y="290" width="17" height="25" rx="6"/>
+  </g>
 </svg>

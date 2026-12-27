@@ -1,0 +1,19 @@
+{
+  "name": "CINÉ",
+  "short_name": "CINÉ",
+  "description": "Películas y series",
+  "id": "/cine-app-final-20261227",
+  "start_url": "/",
+  "scope": "/",
+  "display": "standalone",
+  "background_color": "#ffffff",
+  "theme_color": "#090711",
+  "icons": [
+    {
+      "src": "/cine-icon-final-20261227.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    }
+  ]
+}

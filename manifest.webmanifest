@@ -5,14 +5,14 @@
   "start_url": "/",
   "scope": "/",
   "display": "standalone",
-  "background_color": "#090711",
+  "background_color": "#ffffff",
   "theme_color": "#090711",
   "icons": [
     {
-      "src": "/cine-icon.svg?v=20261227",
-      "sizes": "any",
-      "type": "image/svg+xml",
-      "purpose": "any"
+      "src": "/cine-icon-c.png?v=20261227-c",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any maskable"
     }
   ]
 }

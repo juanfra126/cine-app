@@ -9,7 +9,7 @@
   "theme_color": "#090711",
   "icons": [
     {
-      "src": "/fable-icon.svg",
+      "src": "/cine-icon.svg",
       "sizes": "any",
       "type": "image/svg+xml",
       "purpose": "any"

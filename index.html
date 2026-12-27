@@ -191,6 +191,19 @@ body{font-family:'Manrope',ui-sans-serif,system-ui,-apple-system,"Segoe UI",sans
 .provider-retry{margin:8px 0;padding:7px 12px;border-radius:999px;background:rgba(145,105,194,.22);border:1px solid rgba(195,160,230,.28);color:#eee2ff;font-size:12px}
 @media(max-width:600px){.season-panel.expanded .season-content{max-height:370px!important;padding:7px 13px 12px!important}#seasonRatingsList{max-height:270px}}
 </style>
+
+<style id="cine-review-safe-area">
+/* La ficha queda por encima de la navegación y el botón de reseña nunca queda tapado */
+.modal{z-index:1200!important}
+@media(max-width:600px){
+  .modal{align-items:flex-start!important;justify-content:center!important;padding:calc(12px + env(safe-area-inset-top)) 12px calc(22px + env(safe-area-inset-bottom))!important;overflow-y:auto!important;overscroll-behavior:contain}
+  .modal.open{z-index:1200!important}
+  .modal .detail{width:100%!important;max-height:none!important;margin:auto!important;overflow:visible!important}
+  .modal .detail-body{padding-bottom:calc(38px + env(safe-area-inset-bottom))!important}
+  .modal .review-panel{padding-bottom:calc(18px + env(safe-area-inset-bottom))!important;scroll-margin-bottom:calc(100px + env(safe-area-inset-bottom))}
+  .modal .review-panel .primary{position:relative!important;z-index:2!important;display:block!important;width:100%!important;min-height:50px!important;margin:10px 0 0!important}
+}
+</style>
 </head>
 <body>
 <header class="topbar"><div class="app" style="display:flex;align-items:center;justify-content:space-between;width:100%"><div class="brand">CINÉ</div><div class="top-actions"><button class="icon-btn" aria-label="Buscar" onclick="go('search')">⌕</button><button class="avatar" id="topAvatar" aria-label="Abrir perfil" onclick="go('profile')"><span id="topAvatarInitial">F</span><img id="topAvatarImage" alt="" hidden></button></div></div></header>

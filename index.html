@@ -299,6 +299,60 @@ body{
  .rail>.poster-card{flex-basis:178px!important;width:178px!important}
 }
 
+
+/* CINÉ · luz ambiental cinematográfica, violeta ciruela */
+.top-actions{gap:0!important}
+.daily-section{position:relative;isolation:isolate}
+.daily-section:before{
+ content:"";position:absolute;z-index:-1;pointer-events:none;
+ left:-12%;right:-12%;top:8%;height:78%;
+ background:
+ radial-gradient(ellipse at 18% 48%,rgba(133,91,171,.25),transparent 38%),
+ radial-gradient(ellipse at 78% 36%,rgba(91,57,126,.24),transparent 42%),
+ radial-gradient(ellipse at 50% 92%,rgba(155,112,190,.12),transparent 48%);
+ filter:blur(38px);opacity:.95;
+}
+.daily-pick{
+ border-color:rgba(207,174,233,.28)!important;
+ box-shadow:0 0 0 1px rgba(161,119,194,.07),0 18px 46px rgba(0,0,0,.26),0 0 34px rgba(119,78,157,.23)!important;
+}
+.daily-pick:before{
+ content:"";position:absolute;z-index:-1;pointer-events:none;inset:-2px;
+ background:
+ radial-gradient(ellipse at 8% 16%,rgba(185,137,218,.32),transparent 43%),
+ radial-gradient(ellipse at 92% 42%,rgba(110,72,145,.24),transparent 46%),
+ linear-gradient(145deg,rgba(120,82,155,.14),transparent 58%);
+ opacity:.95;
+}
+.daily-pick:after{
+ content:"";position:absolute;z-index:1;pointer-events:none;inset:0;
+ background:linear-gradient(115deg,rgba(201,165,232,.10),transparent 26%,transparent 72%,rgba(131,91,169,.10));
+ mix-blend-mode:screen;opacity:.7;
+}
+.daily-pick>img{filter:saturate(1.07) contrast(1.025)}
+.daily-shade{
+ background:
+ linear-gradient(0deg,rgba(10,7,16,.98) 0%,rgba(17,10,25,.70) 31%,rgba(16,10,23,.13) 76%),
+ radial-gradient(ellipse at 50% 100%,rgba(93,57,124,.20),transparent 66%)!important;
+}
+.daily-copy{z-index:2}
+.daily-tag{color:#d4b9ed!important;text-shadow:0 0 18px rgba(184,137,218,.55)}
+.daily-cta{color:#eadcf7!important}
+.hero{box-shadow:0 18px 48px rgba(0,0,0,.24),0 0 42px rgba(111,73,145,.16)!important}
+.hero:before{
+ content:"";position:absolute;pointer-events:none;inset:0;z-index:0;
+ background:radial-gradient(ellipse at 8% 82%,rgba(150,104,188,.23),transparent 48%);
+}
+.section:not(.daily-section) .section-head h2{text-shadow:0 0 22px rgba(145,103,178,.13)}
+@media(max-width:600px){
+ .daily-section:before{left:-18%;right:-18%;top:5%;height:85%;filter:blur(30px)}
+ .daily-pick{box-shadow:0 12px 34px rgba(0,0,0,.30),0 0 26px rgba(119,78,157,.22)!important}
+}
+@media(prefers-reduced-motion:no-preference){
+ .daily-pick{transition:transform .45s cubic-bezier(.2,.75,.25,1),box-shadow .45s,border-color .35s!important}
+ .daily-pick:active{transform:scale(.992)}
+}
+
 </style><style>/* Iconos de navegación: misma caja y mismo trazo en todos los móviles */\n.nav-inner{display:flex!important;align-items:center!important;justify-content:space-around!important;gap:4px!important}\n.nav-item{flex:1 1 0!important;width:25%!important;min-width:0!important;height:50px!important;min-height:50px!important;padding:0!important;display:flex!important;align-items:center!important;justify-content:center!important;line-height:0!important;font-size:0!important}\n.nav-item .nav-icon{width:25px!important;height:25px!important;flex:0 0 25px!important;display:flex!important;align-items:center!important;justify-content:center!important}\n.nav-item .nav-icon svg{width:25px!important;height:25px!important;display:block!important;overflow:visible}\n.nav-item .nav-icon svg path,.nav-item .nav-icon svg circle{fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}\n@media(max-width:600px){.nav-inner{gap:3px!important}.nav-item{height:52px!important;min-height:52px!important}.nav-item .nav-icon,.nav-item .nav-icon svg{width:25px!important;height:25px!important;flex-basis:25px!important}}\n.daily-logo{display:block;width:min(78%,430px);height:clamp(54px,10vw,105px);object-fit:contain;object-position:left center;margin:4px 0 12px;filter:drop-shadow(0 2px 8px rgba(0,0,0,.55))}\n.daily-title{font-size:clamp(30px,5vw,48px);line-height:1.02;margin:4px 0 12px;max-width:90%;text-wrap:balance}\n.daily-platforms{display:flex;align-items:center;gap:7px;flex-wrap:wrap;margin:12px 0 14px}\n.daily-platforms>span:first-child{width:100%;font-size:11px;letter-spacing:.08em;text-transform:uppercase;color:rgba(255,255,255,.72);margin-bottom:1px}\n.daily-provider{display:inline-flex;align-items:center;gap:5px;padding:4px 8px 4px 4px;border:1px solid rgba(255,255,255,.18);border-radius:999px;background:rgba(8,6,14,.58);font-size:11px;color:#fff}\n.daily-provider img{width:19px;height:19px;object-fit:cover;border-radius:5px}\n.daily-platform{display:inline-block;margin:9px 0 13px;font-size:11px;color:rgba(255,255,255,.78)}\n.daily-platform.loading{opacity:.7}\n</style>
 <style id="cine-stability-fixes">
 /* CINÉ · temporadas plegadas de verdad y lista desplazable */
@@ -415,7 +469,7 @@ html[data-theme="light"] .nav-indicator{border-color:rgba(127,88,167,.4)!importa
 @media(prefers-reduced-motion:reduce){.nav-inner:before,.secondary:before,.icon-btn:before,.platform-bubble:before{animation:none!important}}
 </style></head>
 <body>
-<header class="topbar"><div class="app" style="display:flex;align-items:center;justify-content:space-between;width:100%"><div class="brand">CINÉ</div><div class="top-actions"><button class="icon-btn" aria-label="Buscar" onclick="go('search')">⌕</button><button class="avatar" id="topAvatar" aria-label="Abrir perfil" onclick="go('profile')"><span id="topAvatarInitial">F</span><img id="topAvatarImage" alt="" hidden></button></div></div></header>
+<header class="topbar"><div class="app" style="display:flex;align-items:center;justify-content:space-between;width:100%"><div class="brand">CINÉ</div><div class="top-actions"><button class="avatar" id="topAvatar" aria-label="Abrir perfil" onclick="go('profile')"><span id="topAvatarInitial">F</span><img id="topAvatarImage" alt="" hidden></button></div></div></header>
 <main class="app">
 <section id="home" class="view active">
 <div class="section daily-section"><div class="section-head"><div><div class="eyebrow">Tres historias para hoy</div><h2>Tu selección CINÉ</h2></div><div class="daily-arrows"><button class="icon-btn" aria-label="Anterior" onclick="scrollDaily(-1)">‹</button><button class="icon-btn" aria-label="Siguiente" onclick="scrollDaily(1)">›</button></div></div><div class="daily-rail" id="dailyRail"><div class="empty">Preparando tu selección de hoy…</div></div></div>
